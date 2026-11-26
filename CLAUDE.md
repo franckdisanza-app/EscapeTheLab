@@ -11,13 +11,19 @@ Built in Godot 4 with typed GDScript. **You write all the code. The user makes a
 - `prompts/`: the build plan, run in order, one prompt per session
 
 ## Commands
-_Prompt 00 replaces these with commands that were actually run successfully._
-- Godot executable: `TBD`
-- Headless check (import + parse): `TBD`
-- Unit tests (GUT): `TBD`
-- Run the game: `TBD`
-- Two instances (host + client): `TBD`
-- Screenshot of a scene: `TBD`
+All of these were run successfully in prompt 00, in PowerShell from the repo root. Define `$godot` first.
+In Git Bash, use `"/d/Godot/Godot_v4.7.2-stable_win64_console.exe"` in place of `& $godot`.
+- Godot executable (4.7.2): `$godot = "D:\Godot\Godot_v4.7.2-stable_win64_console.exe"`
+- Headless check (import + parse + warnings): `& $godot --headless --path . -s res://tools/check_project.gd`
+  - Runs `--import`, then loads every script, scene, resource and imported asset twice: once for errors, once with `-d` for GDScript warnings. Exit code 0 and `check: ALL OK` means clean.
+- Unit tests (GUT): `& $godot --headless --path . -s res://addons/gut/gut_cmdln.gd`
+  - Reads `.gutconfig.json` (runs `tests/unit` and `tests/smoke`). Exit code 1 on any failure.
+- Run the game: `& $godot --path .`
+- Two instances (host + client): `Start-Process $godot -ArgumentList '--path . -- --host'; Start-Process $godot -ArgumentList '--path . -- --join=127.0.0.1'`
+  - Both windows launch now. The `--host` / `--join` args arrive in prompt 02.
+- Screenshot of a scene: `& $godot --path . res://src/main/main.tscn -- --screenshot=build/screenshots/main.png --frames=30`
+  - Must run windowed (not `--headless`). The path is relative to the repo root; `build/` is git-ignored. Then open the PNG with Read.
+- User args go after `--` (`++` works too). They are parsed by `CmdArgs` (`src/core/cmd_args.gd`).
 
 ## Hard rules
 1. **Every gameplay feature works solo, as host and as client.** Anything that changes game state runs on the host (TECH_DESIGN §6). Test networked features with two instances.

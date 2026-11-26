@@ -1,0 +1,28 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+
+# Builds and screenshots
+build/
+
+# Keep the *.import files: they hold import settings and must be committed.
+!*.import
+
+# Godot-specific temp files
+*.tmp
+*.TMP
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Blender autosaves and backups
+*.blend1
+*.blend2
+*.blend@
+
+# Local Claude Code settings
+.claude/settings.local.json
